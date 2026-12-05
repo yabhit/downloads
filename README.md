@@ -29,10 +29,11 @@ https://github.com/yabhit/downloads/releases/download/<tag>/<asset>
 
 ## Publishing
 
-```powershell
-pwsh -File tools/release.ps1 -Product filegrid -Version 1.2.2 `
-  -Path "E:\CodexElse\FileGrid\dist\filegrid-v1.2.2-windows-amd64.zip"
+```bat
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\release.ps1 -Product filegrid -Version 1.2.2 -Path "E:\CodexElse\FileGrid\dist\filegrid-v1.2.2-windows-amd64.zip"
 ```
+
+The `-ExecutionPolicy Bypass` flag is required: the default Windows policy refuses to run `.ps1` files.
 
 The script creates the tag, the GitHub Release, uploads the asset, and prints the direct URL to paste into the product page.
 
