@@ -1,8 +1,8 @@
 {
-  "_note": "由 tools/release.ps1 在每次发布时自动重写。手改无效 —— 下次发版会覆盖。",
-  "version": "1.2.2",
-  "url": "https://github.com/yabhit/downloads/releases/download/filegrid-v1.2.2/filegrid-v1.2.2-windows-amd64.zip",
-  "sha256": "ae348143933ebee100c9e820d7cc3e94c9011c0ac4f728a219e22d4e78add111",
-  "notes": "当前公开可下载的最新版本。v1.4.0 发布后本文件会自动指向它。",
-  "minOs": "10.0.17763"
+    "_note":  "由 tools/release.ps1 在每次发布时自动重写。手改无效 —— 下次发版会覆盖。",
+    "version":  "1.4.0",
+    "url":  "https://github.com/yabhit/downloads/releases/download/filegrid-v1.4.0/filegrid-v1.4.0-windows-amd64-update.zip",
+    "sha256":  "f52ebb688666e4fc79dea443a03d81e1b0c763a7412ac46bfff000ed84b2aacb",
+    "notes":  "v1.4.0：Windows 软件形态（独立窗口+托盘）、自动更新、递归搜索、界面形态选择。首次安装请下载完整包（含桌面壳）。",
+    "minOs":  "10.0.17763"
 }
