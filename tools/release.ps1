@@ -66,3 +66,52 @@ $url = "https://github.com/$repo/releases/download/$tag/$asset"
 Write-Host ""
 Write-Host "published: $url"
 Write-Host "sha256   : $hash"
+
+# ---- 版本清单（自动更新的数据源）----
+#
+# 🔴 为什么必须在这一步做：FileGrid 这类桌面程序靠 `<product>/version.json`
+#    判断"有没有新版本"。只发 Release 不更新清单，所有已安装用户的自动更新
+#    会永远停在原地，而且**没有任何报错**（它们只是每次都比对出一个旧版本）。
+#
+# ⚠️ sha256 算的是**解压出来的 exe**，不是 zip：
+#    更新器下载 zip 后把 exe 抠出来校验，清单里写 zip 的哈希会让每次更新都校验失败。
+if ($Path -like "*.zip") {
+  $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("fg-rel-" + [guid]::NewGuid().ToString("N"))
+  New-Item -ItemType Directory -Force -Path $tmp | Out-Null
+  try {
+    Expand-Archive -LiteralPath $Path -DestinationPath $tmp -Force
+    $exe = Get-ChildItem -LiteralPath $tmp -Recurse -Filter "*.exe" |
+      Sort-Object Length -Descending | Select-Object -First 1
+    if (-not $exe) { throw "zip 里没有 exe，无法生成版本清单" }
+    $exeHash = (Get-FileHash -LiteralPath $exe.FullName -Algorithm SHA256).Hash.ToLower()
+    Write-Host "exe sha256: $exeHash  ($($exe.Name), $([math]::Round($exe.Length/1MB,1)) MB)"
+
+    $manifestDir = Join-Path (Split-Path -Parent $PSScriptRoot) $Product
+    New-Item -ItemType Directory -Force -Path $manifestDir | Out-Null
+    $manifestPath = Join-Path $manifestDir "version.json"
+    $plainNotes = ($Notes -replace '`', '' -replace 'SHA256: .*', '').Trim()
+    $manifest = [ordered]@{
+      "_note"  = "由 tools/release.ps1 在每次发布时自动重写。手改无效 —— 下次发版会覆盖。"
+      version  = $Version
+      url      = $url
+      sha256   = $exeHash
+      notes    = $plainNotes
+      minOs    = "10.0.17763"
+    }
+    $json = $manifest | ConvertTo-Json -Depth 3
+    [System.IO.File]::WriteAllText($manifestPath, $json, (New-Object System.Text.UTF8Encoding($false)))
+    Write-Host "manifest  : $manifestPath"
+
+    Push-Location (Split-Path -Parent $PSScriptRoot)
+    try {
+      git add -- $manifestPath
+      git commit -m "release: $Product $Version version.json" | Out-Null
+      git push
+      Write-Host "manifest pushed to main"
+    } finally {
+      Pop-Location
+    }
+  } finally {
+    Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
+  }
+}
