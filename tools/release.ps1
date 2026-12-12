@@ -118,14 +118,38 @@ if ($Path -like "*.zip") {
     #    不在这里清，刚发的版本对已安装用户**完全不可见**，且没有任何报错 ——
     #    它们只是从 CDN 拿到旧清单、比对出"已是最新"，然后什么都不做。
     #    实测 2026-12-12 发 1.4.1 时 CDN 还在吐 1.4.0。
+    #
+    # ⚠️ 顺序有讲究：**先等 raw 真的更新，再清缓存**。清早了 jsDelivr 会去源站把**旧文件**
+    #    重新缓存一遍，等于白清（2026-12-12 发 1.4.2 时第一次就这么翻车的：purge 返回
+    #    finished，CDN 仍然是 1.4.1）。清完还要回读 CDN 校验，不一致就再清。
+    $rawUrl = "https://raw.githubusercontent.com/yabhit/downloads/main/$Product/version.json"
+    $cdnUrl = "https://cdn.jsdelivr.net/gh/yabhit/downloads@main/$Product/version.json"
     $purgeUrl = "https://purge.jsdelivr.net/gh/yabhit/downloads@main/$Product/version.json"
-    try {
-      $r = Invoke-WebRequest -UseBasicParsing -Uri $purgeUrl -TimeoutSec 30
-      $st = ($r.Content | ConvertFrom-Json).status
-      Write-Host "jsdelivr purge: $st"
-    } catch {
+
+    $rawOk = $false
+    for ($i = 0; $i -lt 10; $i++) {
+      try {
+        $j = (Invoke-WebRequest -UseBasicParsing -Uri $rawUrl -TimeoutSec 10).Content | ConvertFrom-Json
+        if ($j.version -eq $Version) { $rawOk = $true; break }
+      } catch { }
+      Start-Sleep -Seconds 2
+    }
+    if (-not $rawOk) { Write-Warning "raw 上还是旧清单，后面清缓存可能不生效" }
+
+    $cdnOk = $false
+    for ($i = 0; $i -lt 3; $i++) {
+      try { Invoke-WebRequest -UseBasicParsing -Uri $purgeUrl -TimeoutSec 30 | Out-Null } catch { }
+      Start-Sleep -Seconds 2
+      try {
+        $c = (Invoke-WebRequest -UseBasicParsing -Uri $cdnUrl -TimeoutSec 10).Content | ConvertFrom-Json
+        if ($c.version -eq $Version) { $cdnOk = $true; break }
+      } catch { }
+    }
+    if ($cdnOk) {
+      Write-Host "jsdelivr purge: ok ($Version)"
+    } else {
       # 清缓存失败不该让发布失败（Release 和清单都已经上去了），但要吼一声
-      Write-Warning "jsdelivr purge 失败，自动更新最多延迟 12 小时：$($_.Exception.Message)"
+      Write-Warning "jsdelivr 仍是旧清单，自动更新最多延迟 12 小时（可手动再清一次）"
     }
   } finally {
     Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
