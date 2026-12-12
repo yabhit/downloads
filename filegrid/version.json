@@ -1,8 +1,8 @@
 {
   "_note": "由 tools/release.ps1 在每次发布时自动重写。手改无效 —— 下次发版会覆盖。",
-  "version": "1.4.1",
-  "url": "https://github.com/yabhit/downloads/releases/download/filegrid-v1.4.1/filegrid-v1.4.1-windows-amd64-update.zip",
-  "sha256": "d58aaacba8aff76247be42ddd212285c26a6bb5c8b44fcfaae3062dacd13d703",
-  "notes": "右键归属重排：标题栏 / 状态栏 = 目录菜单，格子内页签条 = 显示与视图；列表视图右侧留白，右键空白处可直接新建 / 粘贴。",
+  "version": "1.4.2",
+  "url": "https://github.com/yabhit/downloads/releases/download/filegrid-v1.4.2/filegrid-v1.4.2-windows-amd64-update.zip",
+  "sha256": "e5b41f94a6eedde63b2550bbedb0ded49546abebbf0d52bc24b081705ef78dae",
+  "notes": "修自动更新的版本检查：版本清单可能拿到 CDN 上一版缓存，导致「已是最新」静默不更新；现在问完所有源、取最高版本。",
   "minOs": "10.0.17763"
 }
