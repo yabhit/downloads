@@ -111,6 +111,22 @@ if ($Path -like "*.zip") {
     } finally {
       Pop-Location
     }
+
+    # ---- 清 jsDelivr 缓存（否则自动更新会"看不见"这一版）----
+    #
+    # 🔴 客户端拉清单是 **jsDelivr 优先、raw 回退**，而 jsDelivr 对 @main 有约 12 小时缓存。
+    #    不在这里清，刚发的版本对已安装用户**完全不可见**，且没有任何报错 ——
+    #    它们只是从 CDN 拿到旧清单、比对出"已是最新"，然后什么都不做。
+    #    实测 2026-12-12 发 1.4.1 时 CDN 还在吐 1.4.0。
+    $purgeUrl = "https://purge.jsdelivr.net/gh/yabhit/downloads@main/$Product/version.json"
+    try {
+      $r = Invoke-WebRequest -UseBasicParsing -Uri $purgeUrl -TimeoutSec 30
+      $st = ($r.Content | ConvertFrom-Json).status
+      Write-Host "jsdelivr purge: $st"
+    } catch {
+      # 清缓存失败不该让发布失败（Release 和清单都已经上去了），但要吼一声
+      Write-Warning "jsdelivr purge 失败，自动更新最多延迟 12 小时：$($_.Exception.Message)"
+    }
   } finally {
     Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
   }
