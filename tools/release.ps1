@@ -112,44 +112,29 @@ if ($Path -like "*.zip") {
       Pop-Location
     }
 
-    # ---- 清 jsDelivr 缓存（否则自动更新会"看不见"这一版）----
+    # ---- 尽力清一次 jsDelivr 缓存 ----
     #
-    # 🔴 客户端拉清单是 **jsDelivr 优先、raw 回退**，而 jsDelivr 对 @main 有约 12 小时缓存。
-    #    不在这里清，刚发的版本对已安装用户**完全不可见**，且没有任何报错 ——
-    #    它们只是从 CDN 拿到旧清单、比对出"已是最新"，然后什么都不做。
+    # 🔴 客户端拉清单是 **jsDelivr 优先、raw 回退**，jsDelivr 对 @main 有 12 小时缓存（s-maxage）。
+    #    不清的话，刚发的版本对**还没升级的老客户端**（只看第一个源）不可见，且不报错。
     #    实测 2026-12-12 发 1.4.1 时 CDN 还在吐 1.4.0。
     #
-    # ⚠️ 顺序有讲究：**先等 raw 真的更新，再清缓存**。清早了 jsDelivr 会去源站把**旧文件**
-    #    重新缓存一遍，等于白清（2026-12-12 发 1.4.2 时第一次就这么翻车的：purge 返回
-    #    finished，CDN 仍然是 1.4.1）。清完还要回读 CDN 校验，不一致就再清。
-    $rawUrl = "https://raw.githubusercontent.com/yabhit/downloads/main/$Product/version.json"
-    $cdnUrl = "https://cdn.jsdelivr.net/gh/yabhit/downloads@main/$Product/version.json"
+    # ⚠️ **只清一次，别重试**：jsDelivr 对 purge 有频率限制，连清几次就把自己限流约 40 分钟
+    #    （返回 `throttled: true` + `throttlingReset`），比不清还糟 —— 2026-12-12 实测踩到。
+    # ⚠️ 清不掉也不影响新客户端：v1.4.2 起 `updater.Check` 会把所有源问完取最高版本，
+    #    raw 是实时的，照样能发现新版。这里清只是为了老客户端尽快跟上。
     $purgeUrl = "https://purge.jsdelivr.net/gh/yabhit/downloads@main/$Product/version.json"
-
-    $rawOk = $false
-    for ($i = 0; $i -lt 10; $i++) {
-      try {
-        $j = (Invoke-WebRequest -UseBasicParsing -Uri $rawUrl -TimeoutSec 10).Content | ConvertFrom-Json
-        if ($j.version -eq $Version) { $rawOk = $true; break }
-      } catch { }
-      Start-Sleep -Seconds 2
-    }
-    if (-not $rawOk) { Write-Warning "raw 上还是旧清单，后面清缓存可能不生效" }
-
-    $cdnOk = $false
-    for ($i = 0; $i -lt 3; $i++) {
-      try { Invoke-WebRequest -UseBasicParsing -Uri $purgeUrl -TimeoutSec 30 | Out-Null } catch { }
-      Start-Sleep -Seconds 2
-      try {
-        $c = (Invoke-WebRequest -UseBasicParsing -Uri $cdnUrl -TimeoutSec 10).Content | ConvertFrom-Json
-        if ($c.version -eq $Version) { $cdnOk = $true; break }
-      } catch { }
-    }
-    if ($cdnOk) {
-      Write-Host "jsdelivr purge: ok ($Version)"
-    } else {
+    try {
+      $r = Invoke-WebRequest -UseBasicParsing -Uri $purgeUrl -TimeoutSec 30
+      $j = $r.Content | ConvertFrom-Json
+      $p = $j.paths.PSObject.Properties.Value
+      if ($p -and $p.throttled) {
+        Write-Warning "jsdelivr purge 被限流（$($p.throttlingReset) 秒后恢复）—— 老客户端可能还要等一阵才看到新版"
+      } else {
+        Write-Host "jsdelivr purge: $($j.status)"
+      }
+    } catch {
       # 清缓存失败不该让发布失败（Release 和清单都已经上去了），但要吼一声
-      Write-Warning "jsdelivr 仍是旧清单，自动更新最多延迟 12 小时（可手动再清一次）"
+      Write-Warning "jsdelivr purge 失败：$($_.Exception.Message)"
     }
   } finally {
     Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
