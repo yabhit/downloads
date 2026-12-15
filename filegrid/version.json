@@ -1,8 +1,8 @@
 {
   "_note": "由 tools/release.ps1 在每次发布时自动重写。手改无效 —— 下次发版会覆盖。",
-  "version": "1.4.4",
-  "url": "https://github.com/yabhit/downloads/releases/download/filegrid-v1.4.4/filegrid-v1.4.4-windows-amd64-update.zip",
-  "sha256": "1fb00525907a7c0e697bb63922cb9678d24406aa151d64b96e4a77dc38f50c1a",
-  "notes": "修复名字编辑态（F2 就地改名）里拖动选字被误判成拖动文件的问题：编辑态关掉整行 draggable、dragstart 只认以本行为拖源的事件，选字与文件拖放互不干扰。",
+  "version": "1.4.5",
+  "url": "https://github.com/yabhit/downloads/releases/download/filegrid-v1.4.5/filegrid-v1.4.5-windows-amd64-update.zip",
+  "sha256": "d368c7feea0846123b366b0bc17d09c9afb6758e920e47242fc86756ea3b8ff0",
+  "notes": "v1.4.5: 原生右键菜单 OLE STA 重写（修复原生复制/剪切后无法粘贴）、文件图标缓存 v5（小图标回落修复 + 去重缓存）、标题栏 5 色系图标。",
   "minOs": "10.0.17763"
 }
