@@ -1,8 +1,8 @@
 {
   "_note": "由 tools/release.ps1 在每次发布时自动重写。手改无效 —— 下次发版会覆盖。",
-  "version": "1.4.6",
-  "url": "https://github.com/yabhit/downloads/releases/download/filegrid-v1.4.6/filegrid-v1.4.6-windows-amd64-update.zip",
-  "sha256": "3cc35c5b0d3f7b8c9cd31d61b06faa27373c1669003b611272481bc1817dc56f",
-  "notes": "v1.4.6：内容同 v1.4.5（原生右键菜单 OLE STA 重写、文件图标缓存 v5、标题栏 5 色系图标），重发修正 zip 顶层目录结构。",
+  "version": "1.4.7",
+  "url": "https://github.com/yabhit/downloads/releases/download/filegrid-v1.4.7/filegrid-v1.4.7-windows-amd64-update.zip",
+  "sha256": "dc1eaa3eb4a0f133cd2efed93bdfbd035f6cd8b2a9744e8527554954ead23955",
+  "notes": "v1.4.7：自动更新改为确认框再重启（取消则下次退出生效，不再后台静默重启）；修复单 exe 包无 runtime 时误弹 /setup。",
   "minOs": "10.0.17763"
 }
