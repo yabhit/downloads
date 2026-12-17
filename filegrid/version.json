@@ -1,8 +1,8 @@
 {
   "_note": "由 tools/release.ps1 在每次发布时自动重写。手改无效 —— 下次发版会覆盖。",
-  "version": "1.4.5",
-  "url": "https://github.com/yabhit/downloads/releases/download/filegrid-v1.4.5/filegrid-v1.4.5-windows-amd64-update.zip",
-  "sha256": "d368c7feea0846123b366b0bc17d09c9afb6758e920e47242fc86756ea3b8ff0",
-  "notes": "v1.4.5: 原生右键菜单 OLE STA 重写（修复原生复制/剪切后无法粘贴）、文件图标缓存 v5（小图标回落修复 + 去重缓存）、标题栏 5 色系图标。",
+  "version": "1.4.6",
+  "url": "https://github.com/yabhit/downloads/releases/download/filegrid-v1.4.6/filegrid-v1.4.6-windows-amd64-update.zip",
+  "sha256": "3cc35c5b0d3f7b8c9cd31d61b06faa27373c1669003b611272481bc1817dc56f",
+  "notes": "v1.4.6：内容同 v1.4.5（原生右键菜单 OLE STA 重写、文件图标缓存 v5、标题栏 5 色系图标），重发修正 zip 顶层目录结构。",
   "minOs": "10.0.17763"
 }
