@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
   Publish a binary release to yabhit/downloads.
@@ -16,6 +16,9 @@ param(
   [Parameter(Mandatory = $true)][string]$Version,
   [Parameter(Mandatory = $true)][string]$Path,
   [string]$Notes = "",
+  # 面向已安装用户的精简纯文本更新摘要（写进 version.json，最多 5 条人话变化；
+  # 与面向 GitHub Release 访客的 $Notes 分开，不含 Markdown 和下载/安装说明）
+  [string]$UpdateNotes = "",
   [switch]$Force
 )
 
@@ -89,14 +92,36 @@ if ($Path -like "*.zip") {
     $manifestDir = Join-Path (Split-Path -Parent $PSScriptRoot) $Product
     New-Item -ItemType Directory -Force -Path $manifestDir | Out-Null
     $manifestPath = Join-Path $manifestDir "version.json"
-    $plainNotes = ($Notes -replace '`', '' -replace 'SHA256: .*', '').Trim()
+    if ($UpdateNotes) {
+      $plainNotes = $UpdateNotes.Trim()
+    } else {
+      # 未单独传 -UpdateNotes 时，从 Release 说明中自动剥离「下载/安装」段、SHA256 与 Markdown 符号，最多留 5 条
+      $rawLines = ($Notes -replace "`r`n", "`n") -split "`n"
+      $picked = New-Object System.Collections.Generic.List[string]
+      foreach ($ln in $rawLines) {
+        $t = $ln.Trim()
+        if (-not $t) { continue }
+        if ($t -match '^##\s*(下载|安装|Download|Install)') { break }
+        if ($t -match '^SHA256\s*:') { break }
+        if ($t -match '^#{1,6}\s+') { continue }
+        if ($t -match "^$Product\s+v?\d+\.\d+") { continue }
+        $clean = ($t -replace '^[-*•·]\s*', '' -replace '\*\*(.+?)\*\*', '$1' -replace '`([^`]+)`', '$1').Trim()
+        if ($clean) {
+          $picked.Add($clean)
+          if ($picked.Count -ge 5) { break }
+        }
+      }
+      $plainNotes = ($picked -join "`n").Trim()
+    }
+    $releasePage = "https://github.com/$repo/releases/tag/$tag"
     $manifest = [ordered]@{
-      "_note"  = "由 tools/release.ps1 在每次发布时自动重写。手改无效 —— 下次发版会覆盖。"
-      version  = $Version
-      url      = $url
-      sha256   = $exeHash
-      notes    = $plainNotes
-      minOs    = "10.0.17763"
+      "_note"     = "由 tools/release.ps1 在每次发布时自动重写。手改无效 —— 下次发版会覆盖。"
+      version     = $Version
+      url         = $url
+      releasePage = $releasePage
+      sha256      = $exeHash
+      notes       = $plainNotes
+      minOs       = "10.0.17763"
     }
     $json = $manifest | ConvertTo-Json -Depth 3
     [System.IO.File]::WriteAllText($manifestPath, $json, (New-Object System.Text.UTF8Encoding($false)))
