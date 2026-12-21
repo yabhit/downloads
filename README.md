@@ -8,7 +8,7 @@ Source code is not here. This repository holds compiled artifacts only.
 
 | Product | Version | Platform | Download |
 |---|---|---|---|
-| FileGrid | 2.0.0 | Windows x64 | [zip](../../releases/download/filegrid-v2.0.0/filegrid-v2.0.0-windows-amd64.zip) |
+| FileGrid | 2.0.1 | Windows x64 | [zip](../../releases/download/filegrid-v2.0.1/filegrid-v2.0.1-windows-amd64.zip) |
 
 Chrome extensions are distributed through the Chrome Web Store and do not appear here.
 
