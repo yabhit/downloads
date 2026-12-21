@@ -1,9 +1,9 @@
 {
-  "_note": "由 tools/release.ps1 在每次发布时自动重写。手改无效 —— 下次发版会覆盖。",
-  "version": "2.0.0",
-  "url": "https://github.com/yabhit/downloads/releases/download/filegrid-v2.0.0/filegrid-v2.0.0-windows-amd64-update.zip",
-  "releasePage": "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.0",
-  "sha256": "88fafcf570a61eac8bbd07193e5817b69c2f5ee8deb6c03e019483e504e54084",
-  "notes": "新增「工作台」形态，左上角一键在文件网格与工作台之间切换或新窗口双开\n工作台支持本地目录/文件、网络路径、网址与常用程序五类资源，提供看板/列表/清单视图\n新增流程步骤、待办清单与进度聚合，支持保存和套用项目模板及跨工作台公共资源组\n新增可选浏览器伴侣扩展，支持网页右键收入工作台与批量导入已打开标签页\n统一文件选择框体验，支持自定义工作台图标与右键拖动礼让外部手势工具",
-  "minOs": "10.0.17763"
+    "_note":  "由 tools/release.ps1 在每次发布时自动重写。手改无效 —— 下次发版会覆盖。",
+    "version":  "2.0.1",
+    "url":  "https://github.com/yabhit/downloads/releases/download/filegrid-v2.0.1/filegrid-v2.0.1-windows-amd64-update.zip",
+    "releasePage":  "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.1",
+    "sha256":  "f870f5efc69595ab29e5b0c2eb80e7b5aaff015548970b0950b995fcd58e1e48",
+    "notes":  "自动检查更新改为启动后/切回窗口时按本地日期或周触发，不再后台轮询\n「关于与更新」展示精简更新摘要与完整说明链接，进度条与阶段状态就地实时刷新\n下载或安装失败、目录无写入权限会给出明确提示与下载页入口，下载卡住自动超时\n工作台隐藏当前页签后自动切到左侧（无则右侧）相邻可见页签并立即刷新",
+    "minOs":  "10.0.17763"
 }
