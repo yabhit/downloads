@@ -1,9 +1,9 @@
 {
   "_note": "由 tools/release.ps1 在每次发布时自动重写。手改无效 —— 下次发版会覆盖。",
-  "version": "2.0.2",
-  "url": "https://github.com/yabhit/downloads/releases/download/filegrid-v2.0.2/filegrid-v2.0.2-windows-amd64.zip",
-  "releasePage": "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.2",
-  "sha256": "c4eca8bc7181ccdfc5d6bf766d6938e3f7fb9bf462bebe34ffd390a8c2297e66",
-  "notes": "Windows 窗口切回进程内 WebView2，单 exe 约 24 MB，不再带 Electron 运行时\n无边框一体化标题栏：原生圆角阴影 + 自绘最小化/最大化/关闭\n工作台新增 6 套皮肤、画布质感、模块外壳与列宽/高度/强调色\n右键新增「添加到工作台…」，可直接把文件或文件夹加入指定区块\n伴侣扩展内嵌进 exe，升级后点「打开扩展目录」自动释放",
+  "version": "2.0.3",
+  "url": "https://github.com/yabhit/downloads/releases/download/filegrid-v2.0.3/filegrid-v2.0.3-windows-amd64.zip",
+  "releasePage": "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.3",
+  "sha256": "3d74f8a95dbb84a2979be7c333ce063acbde8e508352e6b4ac26c579bc2672cd",
+  "notes": "工作台资源可自选图标：内置 96 枚彩色图标，也能恢复自动\n站点图标抓取增强：回退解析网页 link 图标，支持手动重新抓取\n资源批量编辑：批量改类型 / 加标签 / 删除 / 新增行\n区块工具栏新增「复制为 Markdown 表格」",
   "minOs": "10.0.17763"
 }
