@@ -1,0 +1,10 @@
+{
+  "_note": "由 tools/release.ps1 在每次发布时自动重写。手改无效 —— 下次发版会覆盖。",
+  "version": "0.1.0",
+  "url": "https://github.com/yabhit/downloads/releases/download/lifeledger-v0.1.0/lifeledger-v0.1.0-windows-amd64.zip",
+  "releasePage": "https://github.com/yabhit/downloads/releases/tag/lifeledger-v0.1.0",
+  "sha256": "48a95ba2f28719aeec72ab1af00e7e13b658899a2b50894c11bb79bcd630ed8b",
+  "notes": "首个正式版本：离线纯文件 Vault、五类统一档案、多账本与 AA 双口径、月历规划、隐私加密与 Google 云盘 / 局域网极速同步",
+  "minOs": "10.0.17763",
+  "notesEn": "Initial release: offline-first plain-file Vault, 5 unified record types, multi-book & AA ledger, calendar planning, local encryption, and Google Drive / zero-config LAN sync"
+}

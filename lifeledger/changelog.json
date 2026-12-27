@@ -1,0 +1,12 @@
+{
+    "releases":  [
+                     {
+                         "date":  "2026-12-27",
+                         "notesEn":  "Initial release: offline-first plain-file Vault, 5 unified record types, multi-book \u0026 AA ledger, calendar planning, local encryption, and Google Drive / zero-config LAN sync",
+                         "releasePage":  "https://github.com/yabhit/downloads/releases/tag/lifeledger-v0.1.0",
+                         "version":  "0.1.0",
+                         "notes":  "首个正式版本：离线纯文件 Vault、五类统一档案、多账本与 AA 双口径、月历规划、隐私加密与 Google 云盘 / 局域网极速同步"
+                     }
+                 ],
+    "_note":  "由 tools/release.ps1 自动维护，官网更新日志直接读取本文件。"
+}
