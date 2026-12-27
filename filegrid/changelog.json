@@ -1,0 +1,40 @@
+{
+  "_note": "由 tools/release.ps1 自动维护，官网更新日志直接读取本文件。",
+  "releases": [
+    {
+      "version": "2.0.4",
+      "date": "2026-12-27",
+      "notes": "更新后首次打开会在右下角展示本次改动摘要，点「知道了」关闭\n更新确认弹窗内直接展示改动摘要与完整更新日志入口\n更新日志支持英文界面与英文官网\n详细信息视图右侧常驻留白，空白处可直接点选与框选\n修复右键菜单偶发弹出即关闭、框选失焦后残留",
+      "notesEn": "First launch after an update shows a change-summary card in the bottom-right corner until dismissed\nThe update confirmation dialog now lists changes with a link to the full changelog\nChangelog now supports the English UI and the English site\nDetails view keeps a right-side gutter that is clickable and marquee-selectable\nFixed shell context menus closing right after opening, and marquee selection lingering after focus loss",
+      "releasePage": "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.4"
+    },
+    {
+      "version": "2.0.3",
+      "date": "2026-12-25",
+      "notes": "工作台资源可自选图标：内置 96 枚彩色图标，也能恢复自动\n站点图标抓取增强：回退解析网页 link 图标，支持手动重新抓取\n资源批量编辑：批量改类型 / 加标签 / 删除 / 新增行\n区块工具栏新增「复制为 Markdown 表格」",
+      "notesEn": "Custom icons for Workbench items: 96 built-in colorful icons, or reset to auto\nImproved site favicon fetching: HTML link fallback and manual re-fetch\nBatch resource editing: change type, add tags, delete, or add rows in bulk\nAdded \"Copy as Markdown table\" to section toolbars",
+      "releasePage": "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.3"
+    },
+    {
+      "version": "2.0.2",
+      "date": "2026-12-24",
+      "notes": "Windows 窗口切回进程内 WebView2，单 exe 约 24 MB，不再带 Electron 运行时\n无边框一体化标题栏：原生圆角阴影 + 自绘最小化/最大化/关闭\n工作台新增 6 套皮肤、画布质感、模块外壳与列宽/高度/强调色\n右键新增「添加到工作台…」，可直接把文件或文件夹加入指定区块\n伴侣扩展内嵌进 exe，升级后点「打开扩展目录」自动释放",
+      "notesEn": "Switched Windows desktop shell back to in-process WebView2 (~24 MB single exe, no Electron runtime)\nFrameless integrated titlebar with native shadow and custom window controls\n6 new Workbench themes, canvas textures, module shells, and column/accent customization\nAdded \"Add to Workbench…\" context menu action for files and folders\nEmbedded companion extension in exe for automatic extraction when opening the extension folder",
+      "releasePage": "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.2"
+    },
+    {
+      "version": "2.0.1",
+      "date": "2026-12-22",
+      "notes": "自动检查更新改为启动后/切回窗口时按本地日期或周触发，不再后台轮询\n「关于与更新」展示精简更新摘要与完整说明链接，进度条与阶段状态就地实时刷新\n下载或安装失败、目录无写入权限会给出明确提示与下载页入口，下载卡住自动超时\n工作台隐藏当前页签后自动切到左侧（无则右侧）相邻可见页签并立即刷新",
+      "notesEn": "Event-driven update checks on startup or window focus (by local day/week) instead of background polling\nIn-place progress bar, phase status, and concise release summary in About & Updates\nClear error hints and download page fallback on download/install/permission failures, plus stall timeout\nHiding the active Workbench tab now switches to the adjacent visible tab immediately",
+      "releasePage": "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.1"
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-12-21",
+      "notes": "新增「工作台」形态：独立配置 workbench.json，支持多项目页签与看板/纵向流/清单三种布局\n统一管理本地目录、文件、网络路径、网址与固定程序五类资源，支持卡片/列表/标签视图\n内置流程步骤区块、待办清单与进度聚合模块，支持工作台模板与跨项目公共资源组\n配套浏览器伴侣扩展：网页右键一键收入工作台，并支持批量导入已打开标签页",
+      "notesEn": "Introduced Workbench mode with standalone workbench.json, multi-project tabs, and Board/Flow/List layouts\nManage local folders, files, network paths, URLs, and pinned apps in Card, List, or Tag views\nBuilt-in workflow steps, to-dos, progress rollup, reusable templates, and shared resource groups\nCompanion browser extension to save any webpage or batch-import open tabs into Workbench",
+      "releasePage": "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.0"
+    }
+  ]
+}

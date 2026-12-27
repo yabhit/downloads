@@ -1,10 +1,10 @@
 {
   "_note": "由 tools/release.ps1 在每次发布时自动重写。手改无效 —— 下次发版会覆盖。",
-  "version": "2.0.3",
-  "url": "https://github.com/yabhit/downloads/releases/download/filegrid-v2.0.3/filegrid-v2.0.3-windows-amd64.zip",
-  "releasePage": "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.3",
-  "sha256": "3d74f8a95dbb84a2979be7c333ce063acbde8e508352e6b4ac26c579bc2672cd",
-  "notes": "工作台资源可自选图标：内置 96 枚彩色图标，也能恢复自动\n站点图标抓取增强：回退解析网页 link 图标，支持手动重新抓取\n资源批量编辑：批量改类型 / 加标签 / 删除 / 新增行\n区块工具栏新增「复制为 Markdown 表格」",
-  "notesEn": "Custom icons for Workbench items: 96 built-in colorful icons, or reset to auto\nImproved site favicon fetching: HTML link fallback and manual re-fetch\nBatch resource editing: change type, add tags, delete, or add rows in bulk\nAdded \"Copy as Markdown table\" to section toolbars",
-  "minOs": "10.0.17763"
+  "version": "2.0.4",
+  "url": "https://github.com/yabhit/downloads/releases/download/filegrid-v2.0.4/filegrid-v2.0.4-windows-amd64.zip",
+  "releasePage": "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.4",
+  "sha256": "bed62e5e6f15b0f563812b6b64d44a9a2279d3a848d3b9a70436cffcd975ab02",
+  "notes": "更新后首次打开会在右下角展示本次改动摘要，点「知道了」关闭\n更新确认弹窗内直接展示改动摘要与完整更新日志入口\n更新日志支持英文界面与英文官网\n详细信息视图右侧常驻留白，空白处可直接点选与框选\n修复右键菜单偶发弹出即关闭、框选失焦后残留",
+  "minOs": "10.0.17763",
+  "notesEn": "First launch after an update shows a change-summary card in the bottom-right corner until dismissed\nThe update confirmation dialog now lists changes with a link to the full changelog\nChangelog now supports the English UI and the English site\nDetails view keeps a right-side gutter that is clickable and marquee-selectable\nFixed shell context menus closing right after opening, and marquee selection lingering after focus loss"
 }
