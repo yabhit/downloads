@@ -1,10 +1,10 @@
 {
   "_note": "由 tools/release.ps1 在每次发布时自动重写。手改无效 —— 下次发版会覆盖。",
-  "version": "2.0.4",
-  "url": "https://github.com/yabhit/downloads/releases/download/filegrid-v2.0.4/filegrid-v2.0.4-windows-amd64.zip",
-  "releasePage": "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.4",
-  "sha256": "bed62e5e6f15b0f563812b6b64d44a9a2279d3a848d3b9a70436cffcd975ab02",
-  "notes": "更新后首次打开会在右下角展示本次改动摘要，点「知道了」关闭\n更新确认弹窗内直接展示改动摘要与完整更新日志入口\n更新日志支持英文界面与英文官网\n详细信息视图右侧常驻留白，空白处可直接点选与框选\n修复右键菜单偶发弹出即关闭、框选失焦后残留",
+  "version": "2.0.5",
+  "url": "https://github.com/yabhit/downloads/releases/download/filegrid-v2.0.5/filegrid-v2.0.5-windows-amd64.zip",
+  "releasePage": "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.5",
+  "sha256": "c363edffb0c6ffa85c3c76201b88e06fd0eafff7b0cadee86ad7e24896394667",
+  "notes": "修复英文界面下右键菜单工作台仍显示中文\n未指定语言的接口改为跟随设置里的界面语言\n发布包 README 补充工作台用法",
   "minOs": "10.0.17763",
-  "notesEn": "First launch after an update shows a change-summary card in the bottom-right corner until dismissed\nThe update confirmation dialog now lists changes with a link to the full changelog\nChangelog now supports the English UI and the English site\nDetails view keeps a right-side gutter that is clickable and marquee-selectable\nFixed shell context menus closing right after opening, and marquee selection lingering after focus loss"
+  "notesEn": "Fixed the context menu workbench showing Chinese in the English UI\nLanguage endpoint now follows the configured UI language\nBundled README now covers Workbench usage"
 }

@@ -2,6 +2,13 @@
   "_note": "由 tools/release.ps1 自动维护，官网更新日志直接读取本文件。",
   "releases": [
     {
+      "version": "2.0.5",
+      "date": "2026-12-27",
+      "notes": "修复英文界面下右键菜单工作台仍显示中文\n未指定语言的接口改为跟随设置里的界面语言\n发布包 README 补充工作台用法",
+      "notesEn": "Fixed the context menu workbench showing Chinese in the English UI\nLanguage endpoint now follows the configured UI language\nBundled README now covers Workbench usage",
+      "releasePage": "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.5"
+    },
+    {
       "version": "2.0.4",
       "date": "2026-12-27",
       "notes": "更新后首次打开会在右下角展示本次改动摘要，点「知道了」关闭\n更新确认弹窗内直接展示改动摘要与完整更新日志入口\n更新日志支持英文界面与英文官网\n详细信息视图右侧常驻留白，空白处可直接点选与框选\n修复右键菜单偶发弹出即关闭、框选失焦后残留",
