@@ -2,6 +2,13 @@
   "_note": "由 tools/release.ps1 自动维护，官网更新日志直接读取本文件。",
   "releases": [
     {
+      "version": "2.0.6",
+      "date": "2026-12-27",
+      "notes": "文件类型识别升级：按文件头自动识别 .ts / .dat / .img / .bin 及无后缀文件的真实类型（视频 / 图片 / 文档 / 压缩包 / 数据库）\n内置播放器支持 MPEG-TS 视频（.ts / .m2ts / .mts）\n暂不支持的预览统一提示，并提供「用系统程序打开」「选择应用…」按钮\n新增 .mts / .ogv 视频与 .hif 图片识别；详细信息「类型」列跟随识别结果",
+      "notesEn": "File type detection now sniffs file headers for .ts / .dat / .img / .bin and extensionless files (video / image / document / archive / database)\nBuilt-in player now supports MPEG-TS video (.ts / .m2ts / .mts)\nUnsupported previews now show a unified hint with \"Open with system app\" and \"Choose app\" buttons\nAdded .mts / .ogv video and .hif image recognition; the details Type column follows the detected kind",
+      "releasePage": "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.6"
+    },
+    {
       "version": "2.0.5",
       "date": "2026-12-27",
       "notes": "修复英文界面下右键菜单工作台仍显示中文\n未指定语言的接口改为跟随设置里的界面语言\n发布包 README 补充工作台用法",
