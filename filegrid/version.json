@@ -5,5 +5,6 @@
   "releasePage": "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.3",
   "sha256": "3d74f8a95dbb84a2979be7c333ce063acbde8e508352e6b4ac26c579bc2672cd",
   "notes": "工作台资源可自选图标：内置 96 枚彩色图标，也能恢复自动\n站点图标抓取增强：回退解析网页 link 图标，支持手动重新抓取\n资源批量编辑：批量改类型 / 加标签 / 删除 / 新增行\n区块工具栏新增「复制为 Markdown 表格」",
+  "notesEn": "Custom icons for Workbench items: 96 built-in colorful icons, or reset to auto\nImproved site favicon fetching: HTML link fallback and manual re-fetch\nBatch resource editing: change type, add tags, delete, or add rows in bulk\nAdded \"Copy as Markdown table\" to section toolbars",
   "minOs": "10.0.17763"
 }

@@ -16,9 +16,11 @@ param(
   [Parameter(Mandatory = $true)][string]$Version,
   [Parameter(Mandatory = $true)][string]$Path,
   [string]$Notes = "",
-  # 面向已安装用户的精简纯文本更新摘要（写进 version.json，最多 5 条人话变化；
+  # 面向已安装用户的精简纯文本更新摘要（写进 version.json 与 changelog.json，最多 5 条人话变化；
   # 与面向 GitHub Release 访客的 $Notes 分开，不含 Markdown 和下载/安装说明）
   [string]$UpdateNotes = "",
+  # 英文精简纯文本更新摘要（供英文界面与官网英文版展示）
+  [string]$UpdateNotesEn = "",
   [switch]$Force
 )
 
@@ -113,6 +115,7 @@ if ($Path -like "*.zip") {
       }
       $plainNotes = ($picked -join "`n").Trim()
     }
+    $plainNotesEn = $UpdateNotesEn.Trim()
     $releasePage = "https://github.com/$repo/releases/tag/$tag"
     $manifest = [ordered]@{
       "_note"     = "由 tools/release.ps1 在每次发布时自动重写。手改无效 —— 下次发版会覆盖。"
@@ -123,16 +126,59 @@ if ($Path -like "*.zip") {
       notes       = $plainNotes
       minOs       = "10.0.17763"
     }
+    if ($plainNotesEn) {
+      $manifest.notesEn = $plainNotesEn
+    }
     $json = $manifest | ConvertTo-Json -Depth 3
     [System.IO.File]::WriteAllText($manifestPath, $json, (New-Object System.Text.UTF8Encoding($false)))
     Write-Host "manifest  : $manifestPath"
 
+    # ---- 更新历史清单（官网更新日志的数据源）----
+    $changelogPath = Join-Path $manifestDir "changelog.json"
+    $entries = New-Object System.Collections.Generic.List[object]
+    $newEntry = [ordered]@{
+      version     = $Version
+      date        = (Get-Date).ToString("yyyy-MM-dd")
+      notes       = $plainNotes
+      notesEn     = $plainNotesEn
+      releasePage = $releasePage
+    }
+    $entries.Add($newEntry)
+    if (Test-Path -LiteralPath $changelogPath) {
+      try {
+        $oldRaw = [System.IO.File]::ReadAllText($changelogPath, (New-Object System.Text.UTF8Encoding($false)))
+        $oldObj = $oldRaw | ConvertFrom-Json
+        $oldList = if ($oldObj.releases) { $oldObj.releases } elseif ($oldObj -is [System.Array]) { $oldObj } else { @() }
+        foreach ($item in $oldList) {
+          if ($item -and $item.version -and ($item.version -ne $Version)) {
+            $entries.Add([ordered]@{
+              version     = [string]$item.version
+              date        = [string]$item.date
+              notes       = [string]$item.notes
+              notesEn     = [string]$item.notesEn
+              releasePage = [string]$item.releasePage
+            })
+            if ($entries.Count -ge 50) { break }
+          }
+        }
+      } catch {
+        Write-Warning "读取旧 changelog.json 失败，将仅写入当前版本：$($_.Exception.Message)"
+      }
+    }
+    $changelogObj = [ordered]@{
+      "_note"  = "由 tools/release.ps1 自动维护，官网更新日志直接读取本文件。"
+      releases = @($entries)
+    }
+    $changelogJson = $changelogObj | ConvertTo-Json -Depth 5
+    [System.IO.File]::WriteAllText($changelogPath, $changelogJson, (New-Object System.Text.UTF8Encoding($false)))
+    Write-Host "changelog : $changelogPath"
+
     Push-Location (Split-Path -Parent $PSScriptRoot)
     try {
-      git add -- $manifestPath
+      git add -- $manifestPath $changelogPath
       git commit -m "release: $Product $Version version.json" | Out-Null
       git push
-      Write-Host "manifest pushed to main"
+      Write-Host "manifest & changelog pushed to main"
     } finally {
       Pop-Location
     }
@@ -147,19 +193,21 @@ if ($Path -like "*.zip") {
     #    （返回 `throttled: true` + `throttlingReset`），比不清还糟 —— 2026-12-12 实测踩到。
     # ⚠️ 清不掉也不影响新客户端：v1.4.2 起 `updater.Check` 会把所有源问完取最高版本，
     #    raw 是实时的，照样能发现新版。这里清只是为了老客户端尽快跟上。
-    $purgeUrl = "https://purge.jsdelivr.net/gh/yabhit/downloads@main/$Product/version.json"
-    try {
-      $r = Invoke-WebRequest -UseBasicParsing -Uri $purgeUrl -TimeoutSec 30
-      $j = $r.Content | ConvertFrom-Json
-      $p = $j.paths.PSObject.Properties.Value
-      if ($p -and $p.throttled) {
-        Write-Warning "jsdelivr purge 被限流（$($p.throttlingReset) 秒后恢复）—— 老客户端可能还要等一阵才看到新版"
-      } else {
-        Write-Host "jsdelivr purge: $($j.status)"
+    foreach ($relFile in @("version.json", "changelog.json")) {
+      $purgeUrl = "https://purge.jsdelivr.net/gh/yabhit/downloads@main/$Product/$relFile"
+      try {
+        $r = Invoke-WebRequest -UseBasicParsing -Uri $purgeUrl -TimeoutSec 30
+        $j = $r.Content | ConvertFrom-Json
+        $p = $j.paths.PSObject.Properties.Value
+        if ($p -and $p.throttled) {
+          Write-Warning "jsdelivr purge ($relFile) 被限流（$($p.throttlingReset) 秒后恢复）"
+        } else {
+          Write-Host "jsdelivr purge ($relFile): $($j.status)"
+        }
+      } catch {
+        # 清缓存失败不该让发布失败（Release 和清单都已经上去了），但要吼一声
+        Write-Warning "jsdelivr purge ($relFile) 失败：$($_.Exception.Message)"
       }
-    } catch {
-      # 清缓存失败不该让发布失败（Release 和清单都已经上去了），但要吼一声
-      Write-Warning "jsdelivr purge 失败：$($_.Exception.Message)"
     }
   } finally {
     Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
