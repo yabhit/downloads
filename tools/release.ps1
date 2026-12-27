@@ -136,8 +136,6 @@ if ($Path -like "*.zip") {
     # ---- 更新历史清单（官网更新日志的数据源）----
     $changelogPath = Join-Path $manifestDir "changelog.json"
     $entries = New-Object System.Collections.Generic.List[object]
-    # ⚠️ 条目一律用 [pscustomobject]：pwsh 7.7 的 ConvertTo-Json 遇到嵌套的
-    #    OrderedDictionary / List[object] 会抛 "Argument types do not match"（2026-12-27 实测）。
     $newEntry = [pscustomobject][ordered]@{
       version     = $Version
       date        = (Get-Date).ToString("yyyy-MM-dd")
@@ -167,9 +165,11 @@ if ($Path -like "*.zip") {
         Write-Warning "读取旧 changelog.json 失败，将仅写入当前版本：$($_.Exception.Message)"
       }
     }
+    # ⚠️ 不能写 `@($entries)`：pwsh 7.7.1 对泛型 List[object] 套数组子表达式会抛
+    #    "Argument types do not match"（2026-12-27 实测）。用 ToArray() 直接转。
     $changelogObj = [pscustomobject][ordered]@{
       "_note"  = "由 tools/release.ps1 自动维护，官网更新日志直接读取本文件。"
-      releases = @($entries)
+      releases = $entries.ToArray()
     }
     $changelogJson = $changelogObj | ConvertTo-Json -Depth 5
     [System.IO.File]::WriteAllText($changelogPath, $changelogJson, (New-Object System.Text.UTF8Encoding($false)))
