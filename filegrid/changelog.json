@@ -2,6 +2,13 @@
   "_note": "由 tools/release.ps1 自动维护，官网更新日志直接读取本文件。",
   "releases": [
     {
+      "version": "2.0.7",
+      "date": "2026-12-29",
+      "notes": "- 工作台支持 file:// 链接：中文与百分号编码路径可正确识别名称、检测存在、打开及在文件夹中定位\n- 中文输入法选词时按 Esc 不再误取消重命名或关闭弹窗、菜单\n- 拖动列宽改为全列按比例缩放，总宽始终贴合格子宽度、不再出现横向滚动条，最小可缩到 16px；双击分隔线自动适配同步生效\n- 工作台批量编辑仅从左侧把手拖动排序，输入框内划选文字不再误触发拖行",
+      "notesEn": "- Workbench now supports file:// links: Chinese and percent-encoded paths are decoded for name detection, existence probe, opening and reveal-in-folder\n- Esc during Chinese IME candidate selection no longer cancels renames or closes dialogs and menus\n- Column resizing now scales all columns proportionally: total width always fits the cell with no horizontal scrollbar, minimum 16px; double-click auto-fit uses the same model\n- Batch edit in Workbench only drags rows from the grip handle, so selecting text in inputs no longer starts a row drag",
+      "releasePage": "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.7"
+    },
+    {
       "version": "2.0.6",
       "date": "2026-12-27",
       "notes": "文件类型识别升级：按文件头自动识别 .ts / .dat / .img / .bin 及无后缀文件的真实类型（视频 / 图片 / 文档 / 压缩包 / 数据库）\n内置播放器支持 MPEG-TS 视频（.ts / .m2ts / .mts）\n暂不支持的预览统一提示，并提供「用系统程序打开」「选择应用…」按钮\n新增 .mts / .ogv 视频与 .hif 图片识别；详细信息「类型」列跟随识别结果",
