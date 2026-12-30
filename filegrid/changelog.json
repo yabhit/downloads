@@ -2,6 +2,13 @@
   "_note": "由 tools/release.ps1 自动维护，官网更新日志直接读取本文件。",
   "releases": [
     {
+      "version": "2.0.8",
+      "date": "2026-12-30",
+      "notes": "- 开机自启正确识别系统禁用状态（StartupApproved）与组策略 DisableCurrentUserRun 拦截，不再出现「界面显示已开启、实际登录不启动」\n- HKCU Run 被策略或安全软件拦截 / 写入回读不一致时，自动降级写入启动文件夹快捷方式并校验\n- 启动时在 filegrid.log 记录一行自启诊断，受限环境可一眼区分未开启 / 被系统禁用 / 被策略拦截 / 走启动文件夹\n- 托盘切换开机自启失败时弹出具体原因提示",
+      "notesEn": "- Startup setting now detects Windows StartupApproved disable flags and the DisableCurrentUserRun group policy, so it no longer shows \"enabled\" when Windows silently skips it at sign-in\n- When writing the HKCU Run entry is blocked by policy or security software (or fails read-back verification), it falls back to a shortcut in the user Startup folder and verifies it\n- Logs a one-line startup diagnostic to filegrid.log to distinguish not-enabled / disabled by Windows / blocked by policy / Startup folder fallback\n- Shows the concrete error when toggling startup from the tray fails",
+      "releasePage": "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.8"
+    },
+    {
       "version": "2.0.7",
       "date": "2026-12-29",
       "notes": "- 工作台支持 file:// 链接：中文与百分号编码路径可正确识别名称、检测存在、打开及在文件夹中定位\n- 中文输入法选词时按 Esc 不再误取消重命名或关闭弹窗、菜单\n- 拖动列宽改为全列按比例缩放，总宽始终贴合格子宽度、不再出现横向滚动条，最小可缩到 16px；双击分隔线自动适配同步生效\n- 工作台批量编辑仅从左侧把手拖动排序，输入框内划选文字不再误触发拖行",
