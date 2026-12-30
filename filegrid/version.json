@@ -1,10 +1,10 @@
 {
   "_note": "由 tools/release.ps1 在每次发布时自动重写。手改无效 —— 下次发版会覆盖。",
-  "version": "2.0.8",
-  "url": "https://github.com/yabhit/downloads/releases/download/filegrid-v2.0.8/filegrid-v2.0.8-windows-amd64.zip",
-  "releasePage": "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.8",
-  "sha256": "c551be18d6ab6822617e1a2ebe1b1e36f640d8630afad40fa7a9e2943f9da863",
-  "notes": "- 开机自启正确识别系统禁用状态（StartupApproved）与组策略 DisableCurrentUserRun 拦截，不再出现「界面显示已开启、实际登录不启动」\n- HKCU Run 被策略或安全软件拦截 / 写入回读不一致时，自动降级写入启动文件夹快捷方式并校验\n- 启动时在 filegrid.log 记录一行自启诊断，受限环境可一眼区分未开启 / 被系统禁用 / 被策略拦截 / 走启动文件夹\n- 托盘切换开机自启失败时弹出具体原因提示",
+  "version": "2.0.9",
+  "url": "https://github.com/yabhit/downloads/releases/download/filegrid-v2.0.9/filegrid-v2.0.9-windows-amd64.zip",
+  "releasePage": "https://github.com/yabhit/downloads/releases/tag/filegrid-v2.0.9",
+  "sha256": "77b5287460492b65e0f7910e6991bdf9f5e0e3d173559124da4561eddcb2e022",
+  "notes": "- 文件区新增字母 / 拼音首字母快速定位：直接敲字母或拼音首字母跳到对应文件，连续输入逐步收窄，右下角显示当前输入；Backspace 修改前缀，Esc 清除\n- 支持中文拼音首字母匹配、「此电脑」按盘符定位，回收站与分组视图同样生效\n- 文件列表、图标瓦片与「此电脑」的选中态改用独立高亮底色，浅色 / 深色主题分别适配，选中项更醒目且与悬停区分",
   "minOs": "10.0.17763",
-  "notesEn": "- Startup setting now detects Windows StartupApproved disable flags and the DisableCurrentUserRun group policy, so it no longer shows \"enabled\" when Windows silently skips it at sign-in\n- When writing the HKCU Run entry is blocked by policy or security software (or fails read-back verification), it falls back to a shortcut in the user Startup folder and verifies it\n- Logs a one-line startup diagnostic to filegrid.log to distinguish not-enabled / disabled by Windows / blocked by policy / Startup folder fallback\n- Shows the concrete error when toggling startup from the tray fails"
+  "notesEn": "- Type-ahead navigation in file panes: type letters or Chinese pinyin initials to jump to matching files, keep typing to narrow down, with the current input shown at the bottom-right; Backspace edits the prefix, Esc clears it\n- Supports Chinese pinyin initial matching, drive letters in This PC, and works in Recycle Bin and grouped views\n- Selection highlight in file list, icon tiles and This PC now uses dedicated colors tuned for light and dark themes, clearly distinct from hover"
 }
